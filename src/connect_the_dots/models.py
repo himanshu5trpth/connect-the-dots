@@ -41,6 +41,7 @@ class PaperRecord:
     conditions: tuple[str, ...] = ()
     outcomes: tuple[str, ...] = ()
     negative_notes: tuple[str, ...] = ()
+    provenance: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -57,6 +58,7 @@ class PaperRecord:
             "conditions": list(self.conditions),
             "outcomes": list(self.outcomes),
             "negative_notes": list(self.negative_notes),
+            "provenance": dict(self.provenance),
         }
 
 

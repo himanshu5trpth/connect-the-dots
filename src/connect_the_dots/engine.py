@@ -213,6 +213,7 @@ def load_corpus(path: Path | str) -> list[PaperRecord]:
                 conditions=tuple(item.get("conditions", ())),
                 outcomes=tuple(item.get("outcomes", ())),
                 negative_notes=tuple(item.get("negative_notes", ())),
+                provenance=dict(item.get("provenance", {})),
             )
         )
     return records
